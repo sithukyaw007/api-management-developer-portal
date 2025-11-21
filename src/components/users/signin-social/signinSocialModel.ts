@@ -33,6 +33,16 @@ export class SigninSocialModel {
      */
     public aadB2CReplyUrl?: string;
 
+    /**
+     * Label on Singpass button.
+     */
+    public singpassLabel?: string;
+
+    /**
+     * Singpass reply URL, e.g. `/signin-singpass`.
+     */
+    public singpassReplyUrl?: string;
+
     constructor() {
         this.styles = { appearance: "components/button/default" };
         this.security = { roles: [BuiltInRoles.everyone.key] };

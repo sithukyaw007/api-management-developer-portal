@@ -23,6 +23,7 @@ export class SigninSocialViewModelBinder implements ViewModelBinder<SigninSocial
         componentInstance.styles(state.styles);
         componentInstance.aadConfig(JSON.stringify(state.aadConfig));
         componentInstance.aadB2CConfig(JSON.stringify(state.aadB2CConfig));
+        componentInstance.singpassConfig(JSON.stringify(state.singpassConfig));
     }
 
     public async modelToState(model: SigninSocialModel, state: WidgetState): Promise<void> {
@@ -39,6 +40,7 @@ export class SigninSocialViewModelBinder implements ViewModelBinder<SigninSocial
 
         const aadIdentityProvider = identityProviders.find(x => x.type === "aad");
         const aadB2CIdentityProvider = identityProviders.find(x => x.type === "aadB2C");
+        const singpassIdentityProvider = identityProviders.find(x => x.type === "singpass");
 
         // Is necessary for displaying Terms of Use. Will be called when the back-end implementation is done 
         const termsOfService = await this.getTermsOfService();
@@ -49,7 +51,7 @@ export class SigninSocialViewModelBinder implements ViewModelBinder<SigninSocial
                 classNames: classNames,
                 label: model.aadLabel,
                 replyUrl: model.aadReplyUrl || undefined,
-                termsOfUse: aadB2CIdentityProvider ? undefined : termsOfUse // display terms of use only once if both configs are present
+                termsOfUse: aadB2CIdentityProvider || singpassIdentityProvider ? undefined : termsOfUse // display terms of use only once if multiple configs are present
             };
         }
 
@@ -58,6 +60,15 @@ export class SigninSocialViewModelBinder implements ViewModelBinder<SigninSocial
                 classNames: classNames,
                 label: model.aadB2CLabel,
                 replyUrl: model.aadB2CReplyUrl || undefined,
+                termsOfUse: singpassIdentityProvider ? undefined : termsOfUse // display terms of use only once if multiple configs are present
+            };
+        }
+
+        if (singpassIdentityProvider) {
+            state.singpassConfig = {
+                classNames: classNames,
+                label: model.singpassLabel,
+                replyUrl: model.singpassReplyUrl || undefined,
                 termsOfUse
             };
         }

@@ -1,9 +1,9 @@
 const fs = require('fs'),
     crypto = require('crypto'),
     path = require('path'),
-    configDesignFile = path.join(__dirname, '\\..\\src\\config.design.json'),
-    configPublishFile = path.join(__dirname, '\\..\\src\\config.publish.json'),
-    configRuntimeFile = path.join(__dirname, '\\..\\src\\config.runtime.json');
+    configDesignFile = path.join(__dirname, '..', 'src', 'config.design.json'),
+    configPublishFile = path.join(__dirname, '..', 'src', 'config.publish.json'),
+    configRuntimeFile = path.join(__dirname, '..', 'src', 'config.runtime.json');
 
 const apimServiceNameValue = process.argv[2];
 const apimAccountKey = process.argv[3];
@@ -12,7 +12,7 @@ const managementEndpoint =  `${apimServiceNameValue}.management.azure-api.net`;
 const apimSasAccessTokenValue = createSharedAccessToken("integration", apimAccountKey, 14);
 const backendUrlValue = `https://${apimServiceNameValue}.developer.azure-api.net`;
 
-const apimServiceUrlValue = `https://${managementEndpoint}/subscriptions/00000/resourceGroups/00000/providers/Microsoft.ApiManagement/service/${apimServiceNameValue}`;
+const apimServiceUrlValue = `https://${managementEndpoint}`;
 
 const apimServiceParameter = "managementApiUrl";
 const apimSasAccessTokenParameter = "managementApiAccessToken";

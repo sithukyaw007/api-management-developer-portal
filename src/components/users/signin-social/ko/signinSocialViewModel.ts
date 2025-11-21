@@ -12,6 +12,7 @@ import { SecurityModel } from "@paperbits/common/security";
 export class SigninSocialViewModel {
     public readonly aadConfig: ko.Observable<string>;
     public readonly aadB2CConfig: ko.Observable<string>;
+    public readonly singpassConfig: ko.Observable<string>;
     public readonly styles: ko.Observable<StyleModel>;
     public readonly security: ko.Observable<SecurityModel>;
     public readonly mode: ko.Observable<string>;
@@ -20,9 +21,10 @@ export class SigninSocialViewModel {
     constructor() {
         this.aadConfig = ko.observable<string>();
         this.aadB2CConfig = ko.observable<string>();
+        this.singpassConfig = ko.observable<string>();
         this.styles = ko.observable<StyleModel>();
-        this.security = ko.observable<SecurityModel>();
+        this.security = ko.observable<StyleModel>();
         this.mode = ko.observable<string>();
-        this.showNoAadConfigMessage = ko.computed<boolean>(() => !this.aadConfig() && !this.aadB2CConfig() && this.mode() !== "publishing");
+        this.showNoAadConfigMessage = ko.computed<boolean>(() => !this.aadConfig() && !this.aadB2CConfig() && !this.singpassConfig() && this.mode() !== "publishing");
     }
 }

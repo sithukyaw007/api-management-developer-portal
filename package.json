@@ -12,11 +12,11 @@
     },
     "scripts": {
         "start": "webpack-dev-server --open --config webpack.develop.js",
-        "build": "webpack --config webpack.build.js",
-        "build-designer": "webpack --config webpack.designer.js",
-        "build-publisher": "webpack --config webpack.publisher.js",
-        "build-runtime": "webpack --config webpack.runtime.js",
-        "build-function": "webpack --config webpack.function.js",
+        "build": "node --max-old-space-size=4096 node_modules/webpack/bin/webpack.js --config webpack.build.js",
+        "build-designer": "node --max-old-space-size=4096 node_modules/webpack/bin/webpack.js --config webpack.designer.js",
+        "build-publisher": "node --max-old-space-size=4096 node_modules/webpack/bin/webpack.js --config webpack.publisher.js",
+        "build-runtime": "node --max-old-space-size=4096 node_modules/webpack/bin/webpack.js --config webpack.runtime.js",
+        "build-function": "node --max-old-space-size=4096 node_modules/webpack/bin/webpack.js --config webpack.function.js",
         "test": "node node_modules/mocha/bin/_mocha -r mocha.js src/**/*.spec.ts",
         "deploy-function": "npm run build-function && cd dist/function && func azure functionapp publish < function app name >",
         "publish": "webpack --config webpack.publisher.js && node dist/publisher/index.js && npm run serve-website",
@@ -29,6 +29,7 @@
     },
     "devDependencies": {
         "@azure/storage-blob": "12.16.0",
+        "@playwright/test": "1.35.1",
         "@types/chai": "^4.3.6",
         "@types/google-maps": "^3.2.3",
         "@types/knockout": "^3.4.73",
@@ -51,6 +52,7 @@
         "mini-css-extract-plugin": "^2.7.6",
         "mocha": "^10.2.0",
         "path": "^0.12.7",
+        "playwright": "1.38.0",
         "postcss-loader": "^7.3.3",
         "querystring-es3": "^0.2.1",
         "raw-loader": "^4.0.2",
@@ -65,9 +67,7 @@
         "webpack": "5.88.2",
         "webpack-cli": "5.1.4",
         "webpack-dev-server": "4.15.1",
-        "webpack-merge": "5.9.0",
-        "playwright": "1.38.0",
-        "@playwright/test": "1.35.1"
+        "webpack-merge": "5.9.0"
     },
     "dependencies": {
         "@azure/api-management-custom-widgets-scaffolder": "^1.0.0-beta.2",
@@ -92,6 +92,7 @@
         "graphql": "^15.5.0",
         "graphql-config": "^4.0.1",
         "graphql-language-service": "3.1.6",
+        "html-truncate": "1.2.2",
         "idb-keyval": "^6.2.1",
         "js-beautify": "^1.14.9",
         "knockout": "^3.5.1",
@@ -113,7 +114,6 @@
         "remark-parse": "^10.0.2",
         "remark-rehype": "^10.1.0",
         "saxen": "^8.1.2",
-        "topojson-client": "^3.1.0",
-        "html-truncate": "1.2.2"
+        "topojson-client": "^3.1.0"
     }
 }

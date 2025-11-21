@@ -37,7 +37,8 @@ export enum RequestBodyType {
 export enum IdentityProviders {
     basic = "Basic",
     aad = "Aad",
-    aadB2C = "AadB2C"
+    aadB2C = "AadB2C",
+    singpass = "Singpass"
 }
 
 export enum AadEndpoints {
@@ -248,6 +249,7 @@ export enum SettingNames {
     managementApiAccessToken = "managementApiAccessToken",
     aadClientConfig = "aad",
     aadB2CClientConfig = "aadB2C",
+    singpassClientConfig = "singpass",
     developerPortalType = "developerPortalType"
 }
 

@@ -1,4 +1,5 @@
 import { AadConfigPublisher } from "./publishing/aadConfigPublisher";
+import { SingpassConfigPublisher } from "./publishing/singpassConfigPublisher";
 import { IInjector, IInjectorModule } from "@paperbits/common/injection";
 import { ConsoleLogger } from "@paperbits/common/logging";
 import { RoleBasedSecurityPublishModule } from "@paperbits/core/security/roleBasedSecurity.publish.module";
@@ -85,6 +86,7 @@ export class ApimPublishModule implements IInjectorModule {
         injector.bindSingleton("oauthService", OAuthService);
         injector.bindSingleton("runtimeConfigBuilder", RuntimeConfigBuilder);
         injector.bindToCollection("publishers", AadConfigPublisher);
+        injector.bindToCollection("publishers", SingpassConfigPublisher);
         injector.bindToCollection("publishers", RuntimeConfigPublisher);
 
         if (process.env.NODE_ENV === staticDataEnvironment || process.env.NODE_ENV === mockStaticDataEnvironment) {

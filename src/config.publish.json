@@ -1,6 +1,6 @@
 {
     "environment": "publishing",
-    "managementApiUrl": "https://<service-name>.management.azure-api.net",
-    "managementApiAccessToken": "SharedAccessSignature...",
+    "managementApiUrl": "https://apim-dev-workload-001.management.azure-api.net",
+    "managementApiAccessToken": "SharedAccessSignature integration&202512050229&BmaDIEBokUTaDZEulAZQLUCdldun9eK3+hL/uBClR9YKgpUjKw+dh7TaNMXsyb7FFJdtaAfPdgRG9QZrht0LHw==",
     "useHipCaptcha": false
 }
